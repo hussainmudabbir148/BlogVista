@@ -27,11 +27,16 @@ function Header() {
   {
       name: "All Posts",
       slug: "/all-posts",
-      active: authStatus,
+      active: true,
   },
   {
       name: "Add Post",
       slug: "/add-post",
+      active: authStatus,
+  },
+  {
+      name: "My Posts",
+      slug: "/my-posts",
       active: authStatus,
   },
   ]

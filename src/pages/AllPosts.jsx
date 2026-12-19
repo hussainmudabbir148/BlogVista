@@ -5,7 +5,7 @@ import appwriteService from "../appwrite/config";
 function AllPosts() {
     const [posts, setPosts] = useState([])
     useEffect(() => {
-        appwriteService.getPosts([]).then((posts) => {
+        appwriteService.getPosts().then((posts) => {
             if (posts) setPosts(posts.documents)
         })
     }, [])
@@ -18,7 +18,7 @@ function AllPosts() {
             </div>
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4'>
                 {posts.map((post) => (
-                    <div key={post.$id}>
+                    <div key={post.$id} className='h-full'>
                         <PostCard {...post} />
                     </div>
                 ))}
